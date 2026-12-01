@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="세이프리허설 — 청소년수련시설의 팀 이동 일정을 미리 점검하는 시연용 웹 시제품">
+<title>세이프리허설 | 팀 한발먼저</title>
+<style>
+:root{color-scheme:light;--ink:#1E2433;--muted:#505A74;--line:#E2E6F0;--paper:#FDFDFF;--blue:#1751D0;--navy:#122444;--bg:#f3f6fb}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,'Apple SD Gothic Neo','Malgun Gothic',sans-serif}button,input,select,textarea{font:inherit}button,a,input,textarea,select{touch-action:manipulation}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #1751D0;outline-offset:3px}a{color:var(--blue)}h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.32}h1{font-size:clamp(38px,7vw,64px);letter-spacing:-.06em}h2{font-size:21px;letter-spacing:-.025em}h3{font-size:17px}small,.muted{color:var(--muted)}.wrap{width:min(1120px,calc(100% - 44px));margin-inline:auto}.top{background:#101e38;color:#fff;border-bottom:1px solid #2d3f62}.brandbar{min-height:52px;display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-weight:800;letter-spacing:.04em}.top small,.hero .muted{color:#cedbf3}.hero{background:var(--navy);color:white;padding:34px 0 32px}.hero-grid{display:grid;grid-template-columns:1fr .53fr;align-items:end;gap:22px}.kicker{font-size:12px;font-weight:800;letter-spacing:.09em;color:#aac7ff;margin-bottom:8px}.hero .intro{margin-top:12px;max-width:550px}.hero-note{background:#1d3357;padding:16px 18px;border:1px solid #405576;border-radius:12px;font-size:14px}.hero-note b{display:block;color:#e4efff;margin-bottom:3px}.badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.badge,.pill{display:inline-flex;padding:3px 9px;border-radius:100px;font-size:12px;font-weight:800;white-space:nowrap}.badge{background:#243e68;color:#e5efff}.main{padding-block:22px 34px}.toolbar,.panel,.stat{background:var(--paper);border:1px solid var(--line);border-radius:14px}.toolbar{display:flex;justify-content:space-between;align-items:center;padding:13px 16px;gap:12px;flex-wrap:wrap}.toolbar b{display:block}.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.button,button{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:7px 12px;border:1px solid #c4cede;border-radius:8px;background:#fff;color:var(--ink);cursor:pointer;font-weight:750;font-size:14px;text-decoration:none}.button:hover,button:hover{background:#edf3ff}.primary{background:var(--blue);color:#fff;border-color:var(--blue)}.primary:hover{background:#1241a6}button:disabled{opacity:.55;cursor:not-allowed}#sourceMsg{margin:8px 2px 0;font-size:13px;min-height:19px}.error{color:#9d1b27;font-weight:700}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:10px 0 16px}.stat{padding:12px 16px}.stat small{display:block}.stat strong{font-size:27px;letter-spacing:-.04em}.stat span{margin-left:4px;font-size:13px;color:var(--muted)}.layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:14px;align-items:start}.panel{padding:18px;min-width:0}.wide{margin-top:14px}.panel h2{margin-bottom:5px}.lead{color:var(--muted);font-size:13px;margin-bottom:14px}.route-list{display:grid;gap:8px}.route{width:100%;justify-content:space-between;text-align:left;gap:10px;border:1px solid var(--line);padding:10px 12px;min-height:58px}.route[aria-pressed=true]{border-color:var(--blue);background:#eff4ff;box-shadow:inset 3px 0 var(--blue)}.route b{display:block}.route small{font-weight:500;display:block}.hold{color:#9d1b27;background:#fbe9eb}.warn{color:#8b3d00;background:#fff0db}.review{color:#174087;background:#e9f0ff}.none{color:#3f4d60;background:#edf0f6}.section-head{display:flex;align-items:start;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:15px;padding-top:13px;border-top:1px solid var(--line)}.table-wrap{overflow:auto;margin-top:10px}table{width:100%;border-collapse:collapse;text-align:left;font-size:14px;font-variant-numeric:tabular-nums}th,td{padding:8px 9px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#f0f3fa;color:#36435d;font-size:12px;white-space:nowrap}.clock{white-space:nowrap}.callout{padding:12px;background:#edf3ff;border-left:3px solid var(--blue);border-radius:7px;margin-top:11px;font-size:14px}.callout.hold{background:#fff0f1;border-left-color:#C1232C}.callout.warn{background:#fff4e5;border-left-color:#C24E00}.callout p+p,.callout p+small{margin-top:3px}.callout small{display:block}.compare{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.compare>div{padding:10px;background:#f3f6fb;border-radius:8px}.compare strong{font-size:23px;display:block;line-height:1.2}.compare small{font-size:12px}.compare h3{font-size:13px;margin-bottom:5px}.spaced{margin-top:12px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}label.field{display:block;font-weight:700;font-size:13px}input[type=number],textarea,select{background:#fff;color:var(--ink);border:1px solid #bdc9db;border-radius:8px;width:100%;padding:8px;margin-top:4px}textarea{min-height:84px;resize:vertical}.field small{font-weight:400}.memo-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:16px}.statebox{border:1px solid var(--line);background:#f6f8fc;padding:12px 14px;border-radius:10px}.statebox ul{margin:8px 0 0;padding-left:18px}.steps{margin:8px 0 0;padding-left:23px}details summary{cursor:pointer;font-weight:750}.foot{border-top:1px solid var(--line);padding:18px 0 26px;font-size:13px;color:var(--muted)}[hidden]{display:none!important}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}@media(max-width:800px){.hero-grid,.layout,.memo-grid{grid-template-columns:1fr}.hero{padding:27px 0}.stats{gap:6px}.stat{padding:8px 10px}.stat strong{font-size:22px}}@media(max-width:420px){.wrap{width:calc(100% - 24px)}.panel{padding:12px}.top small{font-size:10px}.stat small{font-size:11px}.form-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap brandbar"><span class="brand">한발먼저</span><small>공모 주제 ③ · 한국청소년활동진흥원</small></div></div>
+<header class="hero"><div class="wrap hero-grid"><div><div class="kicker">국립청소년수련시설 · 운영자용 시제품</div><h1>세이프리허설</h1><p class="intro">아이들이 움직이기 전에, 어느 시간대에 어느 구간이 겹치는지 확인하고 일정을 바꿔 봅니다.</p><div class="badges"><span class="badge">일정표 CSV</span><span class="badge">교대안 비교</span><span class="badge">AI 메모 분류</span></div></div><div class="hero-note"><b>오늘의 시연 · 우천으로 실내 활동 전환</b><span class="muted">두 팀의 이동이 겹치는 복도와 바닥이 젖은 계단은 같은 방식으로 처리하지 않습니다.</span></div></div></header>
+<main class="wrap main">
+  <div class="toolbar"><div><b id="sourceLabel">우천 교대 예시</b><small>가상 구간 A~C · 하루치 이동계획 · 브라우저에서만 처리</small></div><div class="actions"><button id="loadCsv" type="button" class="primary">일정표 CSV 열기</button><input hidden id="csvFile" type="file" accept=".csv,text/csv"><button id="template" type="button">예시 CSV 받기</button><button id="reset" type="button">예시 복원</button></div></div>
+  <p id="sourceMsg" role="status" class="muted">예시 일정이 미리 열려 있습니다. 분석하려면 파일을 열거나 아래에서 구간을 선택하세요.</p>
+  <div class="stats" aria-label="일정 요약">
+    <div class="stat"><small>예정 이동</small><strong id="moveCount">—</strong><span>건</span></div>
+    <div class="stat"><small>혼잡 기준 초과 구간</small><strong id="crowdCount">—</strong><span>곳</span></div>
+    <div class="stat"><small>시설 확인 필요 구간</small><strong id="blockedCount">—</strong><span>곳</span></div>
+  </div>
+  <div class="layout">
+    <section class="panel" aria-labelledby="routeTitle"><h2 id="routeTitle">1. 어느 구간이 겹치나요?</h2><p class="lead">출발·종료 시각을 비교해 각 시간대의 동시 재실 인원을 계산합니다. 구간을 선택하면 근거가 바뀝니다.</p><div id="routes" class="route-list"></div>
+      <div class="section-head"><h3 id="slotHeading">선택 구간의 이동 일정</h3><small id="routeSummary"></small></div>
+      <div class="table-wrap"><table aria-labelledby="slotHeading"><thead><tr><th scope="col">팀</th><th scope="col">예정 이동</th><th scope="col">인원</th></tr></thead><tbody id="movements"></tbody></table></div>
+      <div id="detail" class="callout" aria-live="polite"></div>
+    </section>
+    <section class="panel" aria-labelledby="compareTitle"><h2 id="compareTitle">2. 일정을 바꾸면?</h2><p class="lead">혼잡 기준을 넘을 때, 한 팀의 출발을 5분 단위로 최대 20분 늦춰 대안을 찾습니다.</p>
+      <div class="statebox"><div class="form-grid"><label class="field">현장 점검 상태<select id="inspection"><option value="unknown">미확인</option><option value="checked">이상 미보고·점검 완료</option><option value="blocked">위험 요인 확인·통행 보류</option></select></label><label class="field">혼잡 점검 기준(명)<input id="limit" type="number" min="1" max="300" step="1" required inputmode="numeric"></label></div><small id="inspectionHint">기준은 시연용이며 법정 수용 기준이 아닙니다.</small></div>
+      <div class="actions spaced"><button id="compare" type="button" class="primary">교대 변경안 계산</button></div>
+      <div id="proposal" aria-live="polite" class="spaced"></div>
+    </section>
+  </div>
+  <section class="panel wide" aria-labelledby="memoTitle"><h2 id="memoTitle">3. 아차사고 메모를 점검에 반영</h2><p class="lead">AI가 짧은 메모에서 위험 유형을 제안합니다. 담당자가 확인해 등록한 메모만 선택 구간에 표시됩니다.</p>
+    <div class="memo-grid"><div><label class="field" for="memo">메모 · 선택 구간 <span id="memoRoute"></span><small> (개인정보 입력 금지)</small></label><textarea id="memo" maxlength="180" placeholder="예: 사람이 몰려 어깨가 부딪힐 뻔했다"></textarea><div class="actions spaced"><button type="button" id="classify">AI 분류 제안</button><button type="button" id="memoExample">예시 넣기</button></div><p id="memoResult" class="muted spaced" role="status">메모를 입력해 보세요.</p>
+       <div id="memoReview" class="spaced" hidden><label class="field">담당자 확인 유형<select id="memoType"><option value="">유형 선택</option><option>미끄러짐</option><option>혼잡·충돌</option><option>시설·장비 이상</option><option>기타·추가 확인</option></select></label><button id="memoSave" type="button" class="spaced">확인 후 구간에 등록</button></div>
+    </div><div class="statebox"><h3>등록된 아차사고 유형</h3><div id="memoList" class="spaced"></div><p class="muted spaced">아차사고는 점검 참고 정보이며, 현재 상태를 자동으로 바꾸지 않습니다.</p></div></div>
+  </section>
+  <section class="panel wide" aria-label="운영 및 시연 안내"><details><summary>시연 순서와 현장 도입 범위</summary><ol class="steps"><li><b>A 연결 복도</b>를 선택해 14:05~14:10 두 팀 36명이 겹치는 이유를 확인합니다.</li><li><b>교대 변경안 계산</b>을 눌러 B팀을 5분 늦추면 최대 동시 재실이 36명에서 18명으로 줄어드는 것을 확인합니다. 변경안은 미리보기이며 원본 일정은 변경하지 않습니다.</li><li><b>B 서관 계단</b>으로 바꾸면 16명만 예정되어 있어도, 점검에서 바닥 젖음이 확인되어 시간 조정안을 내지 않습니다.</li><li><b>아차사고 메모</b>는 예시 입력 → AI 분류 제안 → 담당자 등록 순서로 확인할 수 있습니다.</li></ol><p class="muted spaced">현장 시범 적용은 교대 일정표와 구간 코드부터 맞추고, 담당자가 측정하거나 확인한 구간 체류시간과 점검 기록을 사용합니다. 초기에는 실제 일정은 건드리지 않는 관찰 모드로 운영하고, 수동 검토 대비 혼잡 누락과 대안 검토 시간을 비교합니다.</p><p class="muted spaced">학교 대회용 예시입니다. CSV에는 한 행당 한 팀의 구간 점유 예상 시간만 입력하며, 구간 코드는 A·B·C로 제한됩니다. 실제 경로 자동 탐색, 기상 연동, 대피 안내, 일정 확정, 서버 저장은 구현하지 않았습니다. 메모 분류는 모의 문장 36건으로 학습한 문자 단위 나이브 베이즈이고, 현장 정확도는 검증하지 않았습니다.</p></details></section>
+</main>
+<footer class="wrap foot"><b>모의 데이터 · 현장 판단 보조</b>　예상 점유 인원은 실측값이 아니며, 결과는 통행 승인이나 비상 판단을 대신하지 않습니다. 이 페이지를 새로고침하면 입력 내역이 초기화됩니다.</footer>
+<script>
+'use strict';
+const EXAMPLE=`팀,구간코드,시작,종료,인원
+A팀,A,14:00,14:10,18
+B팀,A,14:05,14:15,18
+C팀,B,14:15,14:25,16
+A팀,C,14:10,14:20,18
+B팀,C,14:20,14:30,18`;
+const ROUTES=[{id:'A',name:'연결 복도',limit:30,status:'checked',note:'바닥 이상 미보고 · 모의 점검'},{id:'B',name:'서관 계단',limit:24,status:'blocked',note:'바닥 젖음 확인 · 모의 점검'},{id:'C',name:'체육관 출입구',limit:30,status:'unknown',note:'현장 점검 미입력'}];
+const TRAIN={
+'미끄러짐':['젖은 바닥에서 발이 미끄러질 뻔했다','빗물이 고여 복도에서 발을 헛디뎠다','물기 때문에 계단에서 넘어질 뻔했다','신발이 젖어서 발이 미끄러졌다','입구 바닥에 물이 고여 발이 미끄러졌다','매트 옆에 물기가 남아 미끄러졌다','빗물에 미끄러져 난간을 잡았다','젖은 타일을 밟고 넘어질 뻔했다','젖은 복도에서 신발이 미끄러졌다','바닥 물기를 밟아 균형을 잃었다','계단에 물이 고여 발을 헛디뎠다','빗물이 묻어 바닥이 미끄럽다'],
+'혼잡·충돌':['두 팀이 동시에 들어와 서로 부딪힐 뻔했다','이동 인원이 몰려 복도에서 충돌이 날 뻔했다','출입구에 대기 줄이 겹쳐 진입이 막혔다','사람이 몰려 학생들끼리 밀쳤다','좁은 복도에서 두 팀이 마주쳐 혼잡했다','여러 팀이 한꺼번에 나와 서로 부딪혔다','계단에서 올라가는 팀과 내려가는 팀이 엉켰다','좁은 입구로 인원이 집중돼 통행이 막혔다','학생들끼리 어깨를 부딪힐 뻔했다','교대 시간에 두 팀이 몰려 줄이 뒤섞였다','아이들이 몰려 서로 부딪힐 뻔했다','출입구에 인파가 몰려 뒤에서 밀렸다'],
+'시설·장비 이상':['계단 난간이 흔들렸다','출입문 손잡이가 헐거워졌다','장비 고정 볼트가 풀려 있었다','체험장 안전 매트가 찢어졌다','체육관 기구 고정 장치가 움직였다','난간 연결 부품이 빠져 흔들렸다','계단 모서리 마감재가 파손됐다','체험 장비가 고정되지 않았다','조명이 고장 나서 복도가 어두웠다','출입문 경첩이 파손됐다','점검 중 장비 버클이 깨져 있었다','안전 매트 고정 테이프가 떨어졌다']};
+const tc=v=>String(v).padStart(2,'0');
+const clock=n=>`${tc(Math.floor(n/60))}:${tc(n%60)}`;
+const timeRange=(a,b)=>`${clock(a)}~${clock(b)}`;
+function minutes(s){if(!/^\d{2}:\d{2}$/.test(s))return null; const [h,m]=s.split(':').map(Number);return h<24&&m<60?h*60+m:null}
+function splitCsv(text){
+  const rows=[];let row=[],cell='',quoted=false,closed=false;
+  const field=()=>{row.push(cell.trim());cell='';closed=false};
+  const finish=()=>{field();if(row.some(v=>v!==''))rows.push(row);row=[]};
+  for(let i=0;i<text.length;i++){const c=text[i];
+    if(quoted){if(c==='"'){if(text[i+1]==='"'){cell+='"';i++}else{quoted=false;closed=true}}else cell+=c;continue}
+    if(c===',')field();else if(c==='\n'||c==='\r'){if(c==='\r'&&text[i+1]==='\n')i++;finish()}
+    else if(closed){if(!/\s/.test(c))throw Error('닫는 따옴표 뒤에 쉼표가 있어야 합니다.');}
+    else if(c==='"'){if(cell.trim())throw Error('CSV 따옴표 위치를 확인하세요.');cell='';quoted=true}
+    else cell+=c;
+  }
+  if(quoted)throw Error('CSV에 닫히지 않은 따옴표가 있습니다.');
+  finish();return rows;
+}
+function parseSchedule(text){
+  const rows=splitCsv(text.replace(/^\uFEFF/,''));
+  if(!rows.length||rows[0].join(',')!=='팀,구간코드,시작,종료,인원')throw Error('첫 줄은 팀,구간코드,시작,종료,인원 순서여야 합니다. 예시 CSV를 참고하세요.');
+  if(rows.length<2||rows.length>301)throw Error('이동 일정은 1~300건을 입력하세요.');
+  const moves=rows.slice(1).map(([team,zone,a,b,n,...rest],i)=>{
+    const fail=msg=>{throw Error(`데이터 ${i+1}번째 행: ${msg}`)};
+    if(!team||team.length>24||!zone||!a||!b||!n||rest.length)fail('팀 이름(1~24자)과 5개 열을 확인하세요.');
+    if(!ROUTES.some(r=>r.id===zone))fail('구간코드는 A, B, C만 사용할 수 있습니다.');
+    const start=minutes(a),end=minutes(b);
+    if(start===null||end===null||end<=start)fail('같은 날의 시작·종료 시각을 HH:MM으로 입력하세요.');
+    if(!/^\d{1,3}$/.test(n)||+n<1||+n>300)fail('인원은 1~300의 정수로 입력하세요.');
+    return {id:i,team,zone,start,end,count:+n};
+  });
+  const teams=new Map();
+  for(const m of moves){if(!teams.has(m.team))teams.set(m.team,[]);teams.get(m.team).push(m)}
+  for(const [team,list] of teams){list.sort((a,b)=>a.start-b.start);for(let i=1;i<list.length;i++){if(list[i-1].end>list[i].start)throw Error(`${team}: 같은 팀의 일정이 서로 겹칩니다. 중복 이동 시간을 확인하세요.`)}}
+  return moves;
+}
+function inspect(moves,zone,limit){
+  const rows=moves.filter(m=>m.zone===zone).sort((a,b)=>a.start-b.start||a.id-b.id);
+  const times=[...new Set(rows.flatMap(m=>[m.start,m.end]))].sort((a,b)=>a-b);
+  let peak=0,hotMinutes=0;const hot=[];
+  for(let i=0;i+1<times.length;i++){
+    const lo=times[i],hi=times[i+1];
+    const active=rows.filter(m=>m.start<=lo&&m.end>lo); // 종료와 다음 시작이 같으면 겹치지 않음
+    const count=active.reduce((sum,m)=>sum+m.count,0);peak=Math.max(peak,count);
+    if(count>limit){hotMinutes+=hi-lo;hot.push({lo,hi,count,active})}
+  }
+  return {rows,peak,hot,hotMinutes};
+}
+function findPlan(moves,route){
+  const before=inspect(moves,route.id,route.limit);
+  if(!before.rows.length)return {code:'empty',before};
+  if(route.status!=='checked')return {code:'blocked',before};
+  if(!before.hot.length)return {code:'fine',before};
+  const ids=new Set(before.hot.flatMap(slot=>slot.active.map(m=>m.id)));
+  const candidates=before.rows.filter(m=>ids.has(m.id)).sort((a,b)=>b.start-a.start||a.id-b.id);
+  for(let delta=5;delta<=20;delta+=5){
+    for(const moved of candidates){
+      const start=moved.start+delta,end=moved.end+delta;
+      if(end>1439||moves.some(other=>other.team===moved.team&&other.id!==moved.id&&other.start>=moved.end&&end>other.start))continue;
+      const changed=moves.map(x=>x.id===moved.id?{...x,start,end}:x);
+      const after=inspect(changed,route.id,route.limit);
+      if(!after.hot.length)return {code:'ok',moved,start,end,delta,before,after};
+    }
+  }
+  return {code:'none',before};
+}
+function grams(text){
+  const clean=text.toLowerCase().match(/[가-힣a-z0-9]+/g)||[];const out=new Set();
+  for(const word of clean)for(let n=2;n<=3;n++)for(let i=0;i+n<=word.length;i++)out.add(word.slice(i,i+n));
+  return [...out];
+}
+const vocab=new Set();
+const model=Object.entries(TRAIN).map(([name,samples])=>{const hits=new Map();let total=0;for(const sample of samples)for(const g of grams(sample)){vocab.add(g);total++;hits.set(g,(hits.get(g)||0)+1)}return {name,hits,total}});
+function classify(text){
+  const gs=grams(text),known=gs.filter(g=>vocab.has(g));
+  if(known.length<4||known.length/Math.max(1,gs.length)<.2)return null;
+  const rank=model.map(c=>[c.name,known.reduce((s,g)=>s+Math.log((1+(c.hits.get(g)||0))/(vocab.size+c.total)),0)]).sort((a,b)=>b[1]-a[1]);
+  return rank[0][1]-rank[1][1]>=1.4?rank[0][0]:null;
+}
+/* UI */
+const $=id=>document.getElementById(id);
+const e=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const msg=(text,error=false)=>{$('sourceMsg').textContent=text;$('sourceMsg').className=error?'error':'muted'};
+let moves,routes,zone,memos;
+const getRoute=()=>routes.find(r=>r.id===zone);
+function resetDemo(){
+  moves=parseSchedule(EXAMPLE);routes=ROUTES.map(r=>({...r}));zone='A';
+  memos={A:[{type:'혼잡·충돌',text:'동아리 두 팀이 복도에서 마주쳐 부딪힐 뻔함(모의 기록)'}],B:[],C:[]};
+  $('sourceLabel').textContent='우천 교대 예시';msg('예시 일정이 열려 있습니다. 다른 일정을 시험하려면 예시 CSV를 내려받아 수정하세요.');
+  selectZone(zone,false);
+}
+function routeTag(r,d){
+  if(!d.rows.length)return ['none','예정 이동 없음'];
+  if(r.status==='blocked')return ['hold','통행 보류'];
+  if(r.status==='unknown')return ['review','점검 미확인'];
+  if(d.hot.length)return ['warn','혼잡 점검'];
+  if(memos[r.id].length)return ['review','아차사고 참고'];
+  return ['none','기준 초과 없음'];
+}
+function renderRoutes(){
+  const data=routes.map(r=>[r,inspect(moves,r.id,r.limit)]);
+  $('moveCount').textContent=moves.length;$('crowdCount').textContent=data.filter(([,d])=>d.hot.length).length;$('blockedCount').textContent=data.filter(([r,d])=>d.rows.length&&r.status!=='checked').length;
+  $('routes').innerHTML=data.map(([r,d])=>{const [tone,tag]=routeTag(r,d);return `<button type="button" class="route" data-zone="${r.id}" aria-pressed="${r.id===zone}"><span><b>${r.id} · ${e(r.name)}</b><small>${d.rows.length?`예상 최대 ${d.peak}명 · 기준 ${r.limit}명`:'일정표에 이동 기록 없음'}${memos[r.id].length?` · 아차사고 ${memos[r.id].length}건`:''}</small></span><span class="pill ${tone}">${tag}</span></button>`}).join('');
+  $('routes').querySelectorAll('[data-zone]').forEach(b=>b.onclick=()=>selectZone(b.dataset.zone,true));
+}
+function renderDetail(){
+  const r=getRoute(),d=inspect(moves,zone,r.limit);
+  $('slotHeading').textContent=`${r.id} · ${r.name} 이동 일정`;
+  $('routeSummary').textContent=d.rows.length?`동시 재실 최대 ${d.peak}명`:'';
+  $('movements').innerHTML=d.rows.map(m=>`<tr><td>${e(m.team)}</td><td class="clock">${timeRange(m.start,m.end)}</td><td>${m.count}명</td></tr>`).join('')||'<tr><td colspan="3">예정된 이동이 없습니다.</td></tr>';
+  $('detail').className='callout'+(r.status==='blocked'?' hold':d.hot.length?' warn':'');
+  const top=d.hot.reduce((best,s)=>!best||s.count>best.count?s:best,null);
+  const why=top?`<p><b>${timeRange(top.lo,top.hi)} · ${top.count}명 동시 재실</b> (기준 ${r.limit}명)</p><small>${top.active.map(m=>`${e(m.team)} ${m.count}명`).join(' + ')} · 기준 초과 총 ${d.hotMinutes}분</small>`:d.rows.length?'<p>현재 입력 기준으로 혼잡 점검 기준을 넘는 시간대는 없습니다.</p>':'<p>등록된 이동이 없어 혼잡을 계산하지 않습니다.</p>';
+  const condition=r.status==='blocked'?'<small><b>시설 위험이 확인되어 통행 보류입니다. 혼잡 여부와 별개입니다.</b></small>':r.status==='unknown'?'<small><b>현장 점검 미확인 상태입니다. 기준 이하라도 통행 가능을 뜻하지 않습니다.</b></small>':'';
+  $('detail').innerHTML=why+`<small>점검 기록: ${e(r.note)}</small>`+condition;
+  $('memoRoute').textContent=`${r.id} · ${r.name}`;
+  $('memoList').innerHTML=memos[zone].length?`<ul>${memos[zone].map(m=>`<li><b>${e(m.type)}</b> — ${e(m.text)}</li>`).join('')}</ul>`:'<p>등록된 메모가 없습니다.</p>';
+}
+function idle(){
+  const r=getRoute();
+  $('proposal').innerHTML=r.status==='blocked'?'<div class="callout hold"><b>통행 보류</b><p>시설 상태 확인이 먼저입니다. 이 구간의 교대 조정안은 제공하지 않습니다.</p></div>':r.status==='unknown'?'<div class="callout"><b>현장 점검 대기</b><p>확인되지 않은 상태에서는 변경안을 제시하지 않습니다.</p></div>':'<p class="muted">변경안은 미리보기이며, 원본 일정에는 적용되지 않습니다.</p>';
+}
+function selectZone(id,restoreFocus){zone=id;const r=getRoute();$('inspection').value=r.status;$('limit').value=r.limit;renderRoutes();renderDetail();idle();if(restoreFocus)$('routes').querySelector(`[data-zone="${id}"]`).focus();clearMemo();}
+function clearMemo(){$('memo').value='';hideReview()}
+function hideReview(){$('memoReview').hidden=true;$('memoType').value='';$('memoResult').textContent='메모를 입력해 보세요.'}
+$('inspection').addEventListener('change',()=>{const r=getRoute();r.status=$('inspection').value;r.note=r.status==='checked'?'운영자가 점검 완료·이상 미보고로 변경':r.status==='blocked'?'운영자가 위험 요인 확인·통행 보류로 변경':'운영자가 점검 미확인으로 변경';renderRoutes();renderDetail();idle()});
+$('limit').addEventListener('change',()=>{
+  if(!$('limit').checkValidity()){$('limit').reportValidity();$('limit').value=getRoute().limit;return;}
+  getRoute().limit=Number($('limit').value);renderRoutes();renderDetail();idle();
+});
+$('compare').onclick=()=>{
+  const r=getRoute(),res=findPlan(moves,r);
+  const explanation={empty:'예정된 이동이 없어 변경안을 계산하지 않습니다.',fine:'현재 일정에서는 혼잡 점검 기준을 넘지 않아 교대 시간 조정안을 만들지 않습니다.',none:'한 팀을 최대 20분 늦추는 범위에서는, 후속 일정을 지키면서 이 구간의 기준 초과를 모두 해소할 대안을 찾지 못했습니다. 담당자가 일정을 직접 검토해야 합니다.'};
+  if(res.code==='blocked'){idle();return;}
+  if(res.code!=='ok'){$('proposal').innerHTML=`<div class="callout">${explanation[res.code]}</div>`;return;}
+  $('proposal').innerHTML=`<div class="callout"><b>${e(res.moved.team)} 출발 ${res.delta}분 늦추기</b><p>${timeRange(res.moved.start,res.moved.end)} → <strong>${timeRange(res.start,res.end)}</strong></p><small>해당 팀의 다음 이동 일정과 겹치지 않는 안입니다.</small></div><div class="compare"><div><h3>현재 일정</h3><strong>${res.before.peak}명</strong><small>동시 재실 최대 · 기준 초과 ${res.before.hotMinutes}분</small></div><div><h3>변경안</h3><strong>${res.after.peak}명</strong><small>동시 재실 최대 · 기준 초과 ${res.after.hotMinutes}분</small></div></div><p class="muted spaced">선택 구간의 일정만 비교했습니다. 대기 장소와 실제 이동 여건은 지도자가 확인해야 합니다.</p>`;
+};
+$('memo').addEventListener('input',hideReview);
+$('memoExample').onclick=()=>{$('memo').value='출입구에 두 팀이 한꺼번에 몰려 서로 부딪힐 뻔했다.';hideReview();$('memo').focus()};
+$('classify').onclick=()=>{
+  const t=$('memo').value.trim();
+  if(t.length<5){hideReview();$('memoResult').textContent='상황을 5자 이상으로 구체적으로 입력하세요.';return;}
+  const label=classify(t);
+  $('memoResult').textContent=label?`AI 분류 제안: ${label} — 담당자가 확인하거나 수정하세요.`:'AI 분류 보류: 확실한 유형을 찾지 못했습니다. 담당자가 직접 선택할 수 있습니다.';
+  $('memoReview').hidden=false;$('memoType').value=label||'';
+};
+$('memoSave').onclick=()=>{
+  const type=$('memoType').value,text=$('memo').value.trim();
+  if(!type||text.length<5){$('memoResult').textContent='메모와 확인 유형을 선택하세요.';return;}
+  if(memos[zone].length>=8){$('memoResult').textContent='시연에서는 구간당 최대 8건을 등록할 수 있습니다.';return;}
+  memos[zone].push({type,text});clearMemo();renderRoutes();renderDetail();$('memoResult').textContent=`${zone} 구간에 ${type} 유형으로 등록했습니다.`;
+};
+let fileTicket=0;
+$('reset').onclick=()=>{fileTicket++;resetDemo()};
+$('loadCsv').onclick=()=>$('csvFile').click();
+$('csvFile').addEventListener('change',async()=>{
+  const file=$('csvFile').files[0];$('csvFile').value='';if(!file)return;
+  const ticket=++fileTicket;
+  if(file.size>256000){msg('파일이 너무 큽니다. 250KB 이하의 일정표 CSV를 사용하세요.',true);return;}
+  try{
+    const text=await file.text(); if(ticket!==fileTicket)return;
+    const imported=parseSchedule(text);
+    moves=imported;routes=ROUTES.map(r=>({...r,status:'unknown',note:'CSV 가져오기 후 현장 점검 미확인'}));memos={A:[],B:[],C:[]};
+    $('sourceLabel').textContent=`가져온 일정 · ${file.name}`;selectZone(imported[0].zone,false);msg(`${moves.length}건을 읽었습니다. 예시 점검과 메모는 제외했습니다. 이 일정에 해당하는 현장 상태를 다시 확인하세요.`);
+  }catch(err){if(ticket===fileTicket)msg(`기존 일정 유지 · ${err.message}`,true);}
+});
+$('template').onclick=()=>{const url=URL.createObjectURL(new Blob(['\uFEFF'+EXAMPLE.replace(/\n/g,'\r\n')+'\r\n'],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='safe-rehearsal-schedule.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+resetDemo();
+</script>
+</body>
+</html>
